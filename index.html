@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>◈ AXIOM LITE // Cognitive Reference System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --purple: #8b5cf6;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .badge {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-left: 10px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #0284c7);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-ghost:hover {
+            background: var(--bg-card);
+        }
+
+        /* Main Layout */
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 24px;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .search-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .template-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .template-btn {
+            padding: 6px 12px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-muted);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .template-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .search-input {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            color: var(--text);
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        /* Results */
+        .results-section {
+            margin-top: 24px;
+        }
+
+        .results-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .result-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .result-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-source {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-icon {
+            font-size: 18px;
+        }
+
+        .result-name {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .result-count {
+            font-size: 11px;
+            color: var(--primary);
+            background: rgba(14, 165, 233, 0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .result-body {
+            padding: 16px 18px;
+        }
+
+        .result-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        .result-item-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .result-item-title a:hover {
+            color: var(--primary);
+        }
+
+        .result-item-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Synthesis Card */
+        .synthesis-card {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.05), rgba(139, 92, 246, 0.05));
+            border: 1px solid var(--primary);
+        }
+
+        .synthesis-body {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text);
+        }
+
+        .synthesis-section {
+            margin-bottom: 16px;
+        }
+
+        .synthesis-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .synthesis-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        /* Right Panel */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .panel-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .panel-body {
+            padding: 14px;
+        }
+
+        /* Kill Switch */
+        .kill-switch-card {
+            border-color: var(--danger);
+        }
+
+        .kill-switch-card .panel-header {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .kill-switch {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--danger);
+            border-radius: 0 8px 8px 0;
+            padding: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .kill-switch:hover {
+            background: rgba(239, 68, 68, 0.05);
+            border-color: var(--danger);
+        }
+
+        .kill-switch:last-child {
+            margin-bottom: 0;
+        }
+
+        .kill-switch-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--danger);
+            margin-bottom: 4px;
+        }
+
+        .kill-switch-trigger {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        /* Council */
+        .council-member {
+            background: var(--bg-dark);
+            border-left: 3px solid;
+            border-radius: 0 8px 8px 0;
+            padding: 12px;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+
+        .council-member:hover {
+            transform: translateX(4px);
+        }
+
+        .council-member:last-child {
+            margin-bottom: 0;
+        }
+
+        .council-name {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .council-focus {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow: hidden;
+            transform: scale(0.95);
+            transition: transform 0.2s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--danger);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .modal-body {
+            padding: 24px;
+            overflow-y: auto;
+            max-height: calc(80vh - 80px);
+        }
+
+        .protocol-triggers {
+            margin-bottom: 20px;
+        }
+
+        .protocol-triggers-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--warning);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .protocol-trigger {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--warning);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .protocol-actions-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--success);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .protocol-action {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 3px solid var(--success);
+            padding: 10px 14px;
+            font-size: 12px;
+            margin-bottom: 6px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .protocol-action strong {
+            color: var(--success);
+        }
+
+        /* Loading */
+        .loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            padding: 60px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Upgrade CTA */
+        .upgrade-cta {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(14, 165, 233, 0.1));
+            border: 2px dashed var(--purple);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .upgrade-cta h4 {
+            color: var(--purple);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .upgrade-cta p {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-bottom: 14px;
+        }
+
+        .upgrade-cta ul {
+            text-align: left;
+            display: inline-block;
+            margin-bottom: 14px;
+        }
+
+        .upgrade-cta li {
+            font-size: 11px;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        /* Failure Maps */
+        .failure-map {
+            background: var(--bg-dark);
+            border-left: 3px solid var(--purple);
+            border-radius: 0 8px 8px 0;
+            padding: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .failure-map:hover {
+            background: rgba(139, 92, 246, 0.1);
+            transform: translateX(4px);
+        }
+
+        .failure-map:last-child {
+            margin-bottom: 0;
+        }
+
+        .failure-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 4px;
+        }
+
+        .failure-desc {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--warning);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 10px;
+            color: var(--warning);
+            margin-top: 20px;
+        }
+
+        .disclaimer strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main {
+                grid-template-columns: 1fr;
+            }
+            .right-panel {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">⚕️</div>
+            <div class="logo-text">AXIOM</div>
+            <span class="badge">LITE v1.0 — Cognitive Reference</span>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-ghost" onclick="openKillSwitchLibrary()">⚠️ Kill-Switch</button>
+            <button class="btn btn-primary" onclick="showUpgrade()">⚡ Upgrade to Full</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Search & Results -->
+        <div class="search-results">
+            <section class="search-section">
+                <div class="search-header">
+                    <div class="search-title">📋 Clinical Query</div>
+                    <div class="template-btns">
+                        <button class="template-btn" onclick="setTemplate('ddx')">DDx</button>
+                        <button class="template-btn" onclick="setTemplate('workup')">Workup</button>
+                        <button class="template-btn" onclick="setTemplate('treatment')">Treatment</button>
+                    </div>
+                </div>
+                <textarea class="search-input" id="mainInput" placeholder="Enter clinical question, symptoms, or diagnosis...
+
+Examples:
+• 45M with crushing chest pain, diaphoresis, radiation to left arm
+• Differential diagnosis for bilateral lower extremity edema
+• Management of new-onset atrial fibrillation"></textarea>
+                <div class="search-actions">
+                    <button class="btn btn-primary" onclick="launchResearch()">🔍 Search Medical Literature</button>
+                    <button class="btn btn-ghost" onclick="quickDDx()">🧠 Generate DDx</button>
+                </div>
+            </section>
+
+            <section class="results-section">
+                <div class="results-grid" id="resultsGrid">
+                    <div class="result-card">
+                        <div class="result-body" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                            Enter a clinical question above to search PubMed and generate evidence-based insights.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="disclaimer">
+                <strong>⚠️ Cognitive Reference Tool Disclaimer</strong>
+                AXIOM is a thinking aid, not a decision maker. It teaches where reasoning fails — it does not diagnose, treat, or replace clinical judgment. Always verify with current guidelines, institutional protocols, and direct patient assessment. For educational and self-reflection purposes only.
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <aside class="right-panel">
+            <!-- Reasoning Failure Maps Panel -->
+            <div class="panel-card">
+                <div class="panel-header">🧠 Reasoning Failure Maps</div>
+                <div class="panel-body">
+                    <div class="failure-map" onclick="showFailureMap('anchoring')">
+                        <div class="failure-name">Anchoring Bias</div>
+                        <div class="failure-desc">Locking onto first impression despite contradictory data</div>
+                    </div>
+                    <div class="failure-map" onclick="showFailureMap('premature')">
+                        <div class="failure-name">Premature Closure</div>
+                        <div class="failure-desc">Accepting diagnosis before verification complete</div>
+                    </div>
+                    <div class="failure-map" onclick="showFailureMap('reassurance')">
+                        <div class="failure-name">False Reassurance</div>
+                        <div class="failure-desc">Normal test ≠ absence of disease</div>
+                    </div>
+                    <div class="failure-map" onclick="showFailureMap('labs')">
+                        <div class="failure-name">Over-Trusting Labs</div>
+                        <div class="failure-desc">Treating numbers instead of patients</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kill Switch Panel -->
+            <div class="panel-card kill-switch-card">
+                <div class="panel-header">⚠️ Kill-Switch Protocols</div>
+                <div class="panel-body">
+                    <div class="kill-switch" onclick="openKillSwitch('herniation')">
+                        <div class="kill-switch-name">Herniation Syndrome</div>
+                        <div class="kill-switch-trigger">Cushing's triad, blown pupil, posturing</div>
+                    </div>
+                    <div class="kill-switch" onclick="openKillSwitch('stemi')">
+                        <div class="kill-switch-name">STEMI</div>
+                        <div class="kill-switch-trigger">ST elevation ≥1mm, new LBBB</div>
+                    </div>
+                    <div class="kill-switch" onclick="openKillSwitch('tension')">
+                        <div class="kill-switch-name">Tension Pneumothorax</div>
+                        <div class="kill-switch-trigger">Tracheal deviation, JVD, absent BS</div>
+                    </div>
+                    <div class="kill-switch" onclick="openKillSwitch('anaphylaxis')">
+                        <div class="kill-switch-name">Anaphylaxis</div>
+                        <div class="kill-switch-trigger">Urticaria + respiratory distress</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cognitive Council Panel -->
+            <div class="panel-card">
+                <div class="panel-header">🎓 Thinking Council (Lite)</div>
+                <div class="panel-body">
+                    <div class="council-member" style="border-color: #3b82f6;">
+                        <div class="council-name" style="color: #3b82f6;">The Diagnostician</div>
+                        <div class="council-focus">Pattern recognition, DDx forcing</div>
+                    </div>
+                    <div class="council-member" style="border-color: #10b981;">
+                        <div class="council-name" style="color: #10b981;">The Skeptic</div>
+                        <div class="council-focus">Challenges assumptions, finds holes</div>
+                    </div>
+                    <div class="council-member" style="border-color: #ec4899;">
+                        <div class="council-name" style="color: #ec4899;">The Pragmatist</div>
+                        <div class="council-focus">Real-world constraints, what actually works</div>
+                    </div>
+                    
+                    <div class="upgrade-cta" style="margin-top: 14px;">
+                        <h4>🔓 Full Thinking Council</h4>
+                        <p>3 more cognitive perspectives:</p>
+                        <ul>
+                            <li>✅ The Ethicist — Goals of care, hard conversations</li>
+                            <li>✅ The Teacher — Board angles, teaching points</li>
+                            <li>✅ The Futurist — What's coming, emerging evidence</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="showUpgrade()" style="width: 100%;">Upgrade — $47</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Kill Switch Modal -->
+    <div class="modal-overlay" id="killSwitchModal" onclick="if(event.target === this) closeModal()">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">⚠️ Kill-Switch Protocol</div>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Reasoning Failure Maps - WHERE THINKING BREAKS
+        const reasoningFailures = {
+            anchoring: {
+                title: "🧠 ANCHORING BIAS",
+                description: "Locking onto the first piece of information (the 'anchor') and failing to adjust when new data contradicts it.",
+                examples: [
+                    "ED triage says 'anxiety attack' → you stop looking for PE",
+                    "Patient says 'I have migraines' → you miss SAH",
+                    "Outside hospital diagnosed 'gastritis' → you miss inferior MI"
+                ],
+                prevention: [
+                    "Ask: 'What if my first impression is wrong?'",
+                    "Actively seek disconfirming evidence",
+                    "Re-examine when treatment isn't working",
+                    "Fresh eyes: have colleague review independently"
+                ],
+                redFlags: [
+                    "You're frustrated the patient 'isn't following the script'",
+                    "You're explaining away abnormal findings",
+                    "You accepted the diagnosis before examining the patient"
+                ]
+            },
+            premature: {
+                title: "🧠 PREMATURE CLOSURE",
+                description: "Accepting a diagnosis before the verification process is complete. The 'aha moment' that comes too early.",
+                examples: [
+                    "Chest pain + positive troponin = ACS (missed myocarditis)",
+                    "Fever + cough = pneumonia (missed PE)",
+                    "Abdominal pain + elevated lipase = pancreatitis (missed mesenteric ischemia)"
+                ],
+                prevention: [
+                    "Complete your DDx before committing",
+                    "Ask: 'What else could this be?'",
+                    "Use forcing functions (checklists)",
+                    "Sleep on uncertain diagnoses when safe"
+                ],
+                redFlags: [
+                    "You felt relief when you 'figured it out'",
+                    "You stopped the workup early",
+                    "The diagnosis was made in <5 minutes"
+                ]
+            },
+            reassurance: {
+                title: "🧠 FALSE REASSURANCE",
+                description: "Interpreting a normal test as proof that disease is absent, when the test may have limitations or the timing was wrong.",
+                examples: [
+                    "Normal CT head at 2 hours → missed early stroke",
+                    "Negative troponin at 1 hour → missed NSTEMI",
+                    "Normal D-dimer in high-risk patient → missed PE",
+                    "Normal lactate → missed early sepsis"
+                ],
+                prevention: [
+                    "Know your test's sensitivity AND timing",
+                    "Pre-test probability matters more than results",
+                    "Serial testing when clinical suspicion high",
+                    "Trust the exam over the test"
+                ],
+                redFlags: [
+                    "You ordered the test to 'rule out'",
+                    "You feel relieved by a negative result",
+                    "The test doesn't match the clinical picture"
+                ]
+            },
+            labs: {
+                title: "🧠 OVER-TRUSTING LABS",
+                description: "Treating laboratory values instead of the patient in front of you. Numbers lie; patients don't.",
+                examples: [
+                    "Normal WBC in immunocompromised → missed sepsis",
+                    "K+ of 6.0 → aggressive treatment (was hemolyzed sample)",
+                    "Troponin 0.05 → discharged (was demand ischemia from sepsis)",
+                    "A1C 6.5% → 'controlled diabetic' (was anemic)"
+                ],
+                prevention: [
+                    "Always correlate with clinical picture",
+                    "Repeat unexpected/critical values",
+                    "Know what affects your lab (hemolysis, timing, meds)",
+                    "Examine the patient, not the chart"
+                ],
+                redFlags: [
+                    "Your plan is based entirely on labs",
+                    "You haven't examined the patient recently",
+                    "The lab doesn't match how they look"
+                ]
+            }
+        };
+
+        function showFailureMap(type) {
+            const failure = reasoningFailures[type];
+            if (!failure) return;
+
+            document.getElementById('modalTitle').textContent = failure.title;
+            
+            let html = `
+                <div style="margin-bottom: 20px;">
+                    <div style="font-size: 13px; line-height: 1.6; color: var(--text);">${failure.description}</div>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <div class="protocol-triggers-title">⚠️ Clinical Examples</div>
+                    ${failure.examples.map(e => `<div class="protocol-trigger">${e}</div>`).join('')}
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <div class="protocol-actions-title">🛡️ Prevention Strategies</div>
+                    ${failure.prevention.map(p => `<div class="protocol-action">${p}</div>`).join('')}
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <div style="font-size: 11px; font-weight: 700; color: var(--danger); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">🚨 Red Flags You're Doing This</div>
+                    ${failure.redFlags.map(r => `
+                        <div style="background: rgba(239, 68, 68, 0.1); border-left: 3px solid var(--danger); padding: 10px 14px; font-size: 12px; margin-bottom: 6px; border-radius: 0 6px 6px 0;">
+                            ${r}
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div style="padding: 12px; background: rgba(139, 92, 246, 0.1); border-radius: 8px; font-size: 11px; color: var(--purple);">
+                    <strong>💡 Teaching Point:</strong> Cognitive errors kill more patients than knowledge gaps. You know enough — the failure is in how you process information under stress and fatigue.
+                </div>
+            `;
+
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('killSwitchModal').classList.add('active');
+        }
+
+        // Kill-Switch Protocols - REAL CLINICAL DATA
+        const killSwitchProtocols = {
+            herniation: {
+                title: "⚠️ HERNIATION SYNDROME",
+                triggers: [
+                    "Cushing's triad: HTN + bradycardia + irregular respirations",
+                    "Unilateral fixed dilated pupil (blown pupil)",
+                    "Decerebrate or decorticate posturing",
+                    "Rapid GCS decline (≥2 points)"
+                ],
+                actions: [
+                    { step: "1", action: "Elevate HOB to 30°", note: "Reduce ICP" },
+                    { step: "2", action: "Hyperventilate to PaCO₂ 30-35 mmHg", note: "Temporary measure only" },
+                    { step: "3", action: "Osmotic therapy: Mannitol 1-1.5 g/kg IV OR Hypertonic saline 23.4% 30mL", note: "Through central line preferred" },
+                    { step: "4", action: "Call neurosurgery STAT", note: "Do not delay" },
+                    { step: "5", action: "Prepare for emergent decompressive craniectomy", note: "OR on standby" }
+                ]
+            },
+            stemi: {
+                title: "⚠️ STEMI",
+                triggers: [
+                    "ST elevation ≥1mm in 2+ contiguous leads",
+                    "New LBBB with ischemic symptoms",
+                    "Posterior MI: ST depression V1-V3 with tall R waves",
+                    "Hyperacute T waves in appropriate clinical context"
+                ],
+                actions: [
+                    { step: "1", action: "Activate cath lab immediately", note: "Door-to-balloon goal <90 min" },
+                    { step: "2", action: "Aspirin 325mg chewed (non-enteric)", note: "Unless true allergy" },
+                    { step: "3", action: "P2Y12 inhibitor: Ticagrelor 180mg OR Clopidogrel 600mg", note: "Per institutional protocol" },
+                    { step: "4", action: "Anticoagulation: UFH bolus per weight-based protocol", note: "Or bivalirudin per cath lab" },
+                    { step: "5", action: "High-flow O₂ if SpO₂ <90%", note: "Avoid routine O₂ if normoxic" }
+                ]
+            },
+            tension: {
+                title: "⚠️ TENSION PNEUMOTHORAX",
+                triggers: [
+                    "Tracheal deviation away from affected side",
+                    "JVD (jugular venous distension)",
+                    "Absent breath sounds unilaterally",
+                    "Hypotension + hypoxia + recent trauma or procedure"
+                ],
+                actions: [
+                    { step: "⚡", action: "DO NOT wait for imaging — clinical diagnosis", note: "Time-critical" },
+                    { step: "1", action: "Needle decompression: 2nd ICS, midclavicular line", note: "Affected side" },
+                    { step: "2", action: "Use 14-16G angiocath, insert superior to rib", note: "Avoid neurovascular bundle" },
+                    { step: "3", action: "Listen for rush of air (confirms diagnosis)", note: "May need longer needle in obese patients" },
+                    { step: "4", action: "Follow immediately with chest tube", note: "4th-5th ICS, anterior axillary line" }
+                ]
+            },
+            anaphylaxis: {
+                title: "⚠️ ANAPHYLAXIS",
+                triggers: [
+                    "Urticaria/angioedema + respiratory distress",
+                    "Hypotension after known allergen exposure",
+                    "GI symptoms (cramping, vomiting) + skin findings",
+                    "Rapid onset (minutes to hours) after exposure"
+                ],
+                actions: [
+                    { step: "1", action: "Epinephrine 0.3-0.5mg IM (1:1000) — LATERAL THIGH", note: "First-line, do not delay" },
+                    { step: "2", action: "Repeat epinephrine q5-15min as needed", note: "No maximum dose in anaphylaxis" },
+                    { step: "3", action: "High-flow O₂ + position patient supine", note: "Legs elevated if hypotensive" },
+                    { step: "4", action: "Large-bore IV access + NS bolus", note: "May need aggressive fluids" },
+                    { step: "5", action: "Adjuncts: Diphenhydramine 50mg IV, Methylprednisolone 125mg IV", note: "Do not replace epi" }
+                ]
+            }
+        };
+
+        // Council members
+        const council = {
+            diagnostician: {
+                name: "The Diagnostician",
+                color: "#3b82f6",
+                focus: "Pattern recognition, DDx generation, diagnostic accuracy"
+            },
+            researcher: {
+                name: "The Researcher",
+                color: "#10b981",
+                focus: "Evidence-based medicine, guidelines, systematic reviews"
+            },
+            clinician: {
+                name: "The Clinician",
+                color: "#ec4899",
+                focus: "Practical management, real-world considerations"
+            }
+        };
+
+        // Set template
+        function setTemplate(type) {
+            const templates = {
+                ddx: 'Differential diagnosis for: ',
+                workup: 'Diagnostic workup for suspected: ',
+                treatment: 'Evidence-based treatment for: '
+            };
+            document.getElementById('mainInput').value = templates[type] || '';
+            document.getElementById('mainInput').focus();
+        }
+
+        // Quick DDx
+        function quickDDx() {
+            const input = document.getElementById('mainInput').value.trim();
+            if (!input) {
+                alert('Enter symptoms or presentation first');
+                return;
+            }
+            
+            if (!input.toLowerCase().startsWith('differential')) {
+                document.getElementById('mainInput').value = 'Differential diagnosis for: ' + input;
+            }
+            launchResearch();
+        }
+
+        // PubMed Search
+        async function queryPubMed(query, maxResults = 8) {
+            try {
+                const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=${encodeURIComponent(query)}&retmax=${maxResults}&retmode=json`;
+                const searchRes = await fetch(searchUrl);
+                const searchData = await searchRes.json();
+                
+                const ids = searchData.esearchresult?.idlist || [];
+                if (ids.length === 0) return { items: [], count: 0 };
+                
+                const detailUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${ids.join(',')}&retmode=json`;
+                const detailRes = await fetch(detailUrl);
+                const detailData = await detailRes.json();
+                
+                const items = ids.map(id => {
+                    const article = detailData.result?.[id];
+                    if (!article) return null;
+                    return {
+                        title: article.title || 'Untitled',
+                        url: `https://pubmed.ncbi.nlm.nih.gov/${id}/`,
+                        authors: article.authors?.slice(0, 3).map(a => a.name).join(', ') || 'Unknown',
+                        year: article.pubdate?.split(' ')[0] || '',
+                        journal: article.source || ''
+                    };
+                }).filter(Boolean);
+                
+                return { items, count: parseInt(searchData.esearchresult?.count) || items.length };
+            } catch (error) {
+                console.error('PubMed error:', error);
+                return { items: [], count: 0, error: error.message };
+            }
+        }
+
+        // Launch Research
+        async function launchResearch() {
+            const query = document.getElementById('mainInput').value.trim();
+            if (!query) {
+                alert('Please enter a clinical question');
+                return;
+            }
+
+            document.getElementById('resultsGrid').innerHTML = `
+                <div class="result-card">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <div style="color: var(--text-muted); font-size: 13px;">Searching PubMed...</div>
+                    </div>
+                </div>`;
+
+            const pubmed = await queryPubMed(query);
+            renderResults(pubmed, query);
+        }
+
+        // Render Results
+        function renderResults(pubmed, query) {
+            let html = '';
+
+            // Synthesis Card
+            html += `
+                <div class="result-card synthesis-card">
+                    <div class="result-header">
+                        <div class="result-source">
+                            <span class="result-icon">🧠</span>
+                            <span class="result-name" style="color: var(--primary);">Council Analysis</span>
+                        </div>
+                    </div>
+                    <div class="result-body">
+                        <div class="synthesis-body">
+                            ${generateSynthesis(pubmed, query)}
+                        </div>
+                    </div>
+                </div>`;
+
+            // PubMed Results
+            if (pubmed.items.length > 0) {
+                html += `
+                    <div class="result-card">
+                        <div class="result-header">
+                            <div class="result-source">
+                                <span class="result-icon">📚</span>
+                                <span class="result-name" style="color: #3b82f6;">PubMed</span>
+                            </div>
+                            <span class="result-count">${pubmed.count.toLocaleString()} results</span>
+                        </div>
+                        <div class="result-body">
+                            ${pubmed.items.map(item => `
+                                <div class="result-item">
+                                    <div class="result-item-title">
+                                        <a href="${item.url}" target="_blank">${item.title}</a>
+                                    </div>
+                                    <div class="result-item-meta">
+                                        <span>👤 ${item.authors}</span>
+                                        <span>📅 ${item.year}</span>
+                                        <span>📖 ${item.journal}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>`;
+            }
+
+            // Upgrade CTA
+            html += `
+                <div class="upgrade-cta">
+                    <h4>🔓 Want More Sources?</h4>
+                    <p>Upgrade to search ClinicalTrials.gov, Semantic Scholar, and get full Council synthesis.</p>
+                    <button class="btn btn-primary" onclick="showUpgrade()">Upgrade to Full Version — $47</button>
+                </div>`;
+
+            document.getElementById('resultsGrid').innerHTML = html;
+        }
+
+        // Generate Synthesis (Lite version)
+        function generateSynthesis(pubmed, query) {
+            const hasResults = pubmed.items.length > 0;
+            
+            return `
+                <div class="synthesis-section">
+                    <div class="synthesis-label">Query Analysis</div>
+                    <div>"${query}"</div>
+                </div>
+                
+                <div class="synthesis-section">
+                    <div class="synthesis-label">Literature Overview</div>
+                    <div>${hasResults ? 
+                        `Found ${pubmed.count.toLocaleString()} articles in PubMed. Review recent publications for current evidence and guidelines.` : 
+                        'Limited results found. Consider refining search terms or broadening criteria.'
+                    }</div>
+                </div>
+                
+                <div class="synthesis-section">
+                    <div class="synthesis-label">⚠️ Clinical Reminder</div>
+                    <div>Always correlate with patient-specific factors, institutional protocols, and current guidelines. Consider consulting subspecialty if uncertain.</div>
+                </div>
+                
+                <div style="margin-top: 16px; padding: 12px; background: rgba(139, 92, 246, 0.1); border-radius: 8px; font-size: 11px; color: var(--purple);">
+                    <strong>📊 Lite Version:</strong> Upgrade to Full for AI-powered differential generation, cross-source synthesis, and 6-member Council analysis.
+                </div>
+            `;
+        }
+
+        // Kill Switch Modal
+        function openKillSwitch(type) {
+            const protocol = killSwitchProtocols[type];
+            if (!protocol) return;
+
+            document.getElementById('modalTitle').textContent = protocol.title;
+            
+            let html = `
+                <div class="protocol-triggers">
+                    <div class="protocol-triggers-title">🚨 Recognition / Triggers</div>
+                    ${protocol.triggers.map(t => `<div class="protocol-trigger">${t}</div>`).join('')}
+                </div>
+                
+                <div class="protocol-actions">
+                    <div class="protocol-actions-title">⚡ Immediate Actions</div>
+                    ${protocol.actions.map(a => `
+                        <div class="protocol-action">
+                            <strong>Step ${a.step}:</strong> ${a.action}
+                            ${a.note ? `<div style="font-size: 10px; color: var(--text-muted); margin-top: 4px;">💡 ${a.note}</div>` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div style="margin-top: 20px; padding: 12px; background: rgba(14, 165, 233, 0.1); border-radius: 8px;">
+                    <div style="font-size: 11px; color: var(--primary); font-weight: 600; margin-bottom: 6px;">📚 Search Related Literature</div>
+                    <button class="btn btn-primary" onclick="searchProtocol('${type}')" style="width: 100%;">
+                        Search PubMed for Latest Evidence
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('killSwitchModal').classList.add('active');
+        }
+
+        function openKillSwitchLibrary() {
+            document.getElementById('modalTitle').textContent = '⚠️ Kill-Switch Protocol Library';
+            
+            let html = '<div style="display: grid; gap: 12px;">';
+            
+            Object.entries(killSwitchProtocols).forEach(([key, protocol]) => {
+                html += `
+                    <div class="kill-switch" onclick="closeModal(); setTimeout(() => openKillSwitch('${key}'), 100);">
+                        <div class="kill-switch-name">${protocol.title.replace('⚠️ ', '')}</div>
+                        <div class="kill-switch-trigger">${protocol.triggers[0]}</div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            html += `
+                <div class="upgrade-cta" style="margin-top: 20px;">
+                    <h4>🔓 More Kill-Switch Protocols</h4>
+                    <p>Full version includes: DKA, Status Epilepticus, Septic Shock, Massive PE, Stroke Code, and more.</p>
+                    <button class="btn btn-primary" onclick="showUpgrade()">Upgrade — $47</button>
+                </div>
+            `;
+
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('killSwitchModal').classList.add('active');
+        }
+
+        function searchProtocol(type) {
+            const searches = {
+                herniation: 'cerebral herniation emergency management guidelines',
+                stemi: 'STEMI management guidelines 2024',
+                tension: 'tension pneumothorax needle decompression',
+                anaphylaxis: 'anaphylaxis epinephrine management guidelines'
+            };
+            document.getElementById('mainInput').value = searches[type] || type;
+            closeModal();
+            launchResearch();
+        }
+
+        function closeModal() {
+            document.getElementById('killSwitchModal').classList.remove('active');
+        }
+
+        function showUpgrade() {
+            alert(`🔓 UPGRADE TO AXIOM FULL VERSION
+
+A Cognitive Reference System — Thinking aid, not decision maker.
+
+What you get:
+✅ 6 Thinking Perspectives (not 3)
+✅ 12+ Reasoning Failure Maps
+✅ 10+ Kill-Switch Protocols
+✅ Case-Based Reasoning Audits
+✅ "Where Thinking Breaks" Overlays
+✅ ClinicalTrials.gov Search
+✅ Semantic Scholar Integration
+✅ Session Export & Tracking
+
+💰 Price: $47 one-time
+
+Created by a board-certified physician who's seen where thinking fails.
+
+"Cognitive errors kill more patients than knowledge gaps."
+
+🛒 Purchase here: https://kristallabs.gumroad.com/l/axiom
+
+Questions? Contact: kristallabs@email.com`);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+            if (e.ctrlKey && e.key === 'Enter') launchResearch();
+        });
+    </script>
+</body>
+</html>
